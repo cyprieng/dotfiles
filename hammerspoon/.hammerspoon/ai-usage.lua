@@ -279,9 +279,9 @@ local function paceItems(metric)
 	local now = os.time()
 	local startsAt, resetsAt = periodBounds(metric, now)
 	local items = {}
-	local elapsed = weekdaySeconds(startsAt, now)
-	if elapsed >= 3600 then
-		table.insert(items, { title = "Moyenne " .. moneyDaily(metric.used / (elapsed / 86400)) })
+	local elapsedDays = math.ceil(weekdaySeconds(startsAt, now) / 86400)
+	if elapsedDays > 0 then
+		table.insert(items, { title = "Moyenne " .. moneyDaily(metric.used / elapsedDays) })
 	end
 	local leftSeconds = weekdaySeconds(now, resetsAt)
 	if leftSeconds > 0 then
