@@ -13,8 +13,8 @@
     "afterMCPExecution": [
       { "command": "$HOME/.config/agents/agent-state.sh cursor busy" }
     ],
-    "beforeShellExecution": [{ "command": "./hooks/tmux-approval-state.sh" }],
-    "beforeMCPExecution": [{ "command": "./hooks/tmux-approval-state.sh" }],
+    "beforeShellExecution": [{ "command": "./hooks/approval-state.sh" }],
+    "beforeMCPExecution": [{ "command": "./hooks/approval-state.sh" }],
     "stop": [{ "command": "$HOME/.config/agents/agent-state.sh cursor done" }],
     "subagentStop": [
       { "command": "$HOME/.config/agents/agent-state.sh cursor done" }

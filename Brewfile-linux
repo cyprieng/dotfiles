@@ -27,10 +27,6 @@ brew "kubectl"
 brew "kubectx"
 brew "k9s"
 
-# Tmux
-brew "tmux"
-brew "tmux-xpanes"
-
 # Search & code
 brew "ast-grep"
 

@@ -1,5 +1,5 @@
 set $mod Mod4
-set $term ghostty
+set $term x-terminal-emulator
 set $menu rofi -show drun
 
 # Catppuccin Frappe

@@ -16,7 +16,7 @@ return {
     priority = 1000,
     opts = {
       flavour = "frappe",
-      -- No editor background, so tmux window-style can dim inactive panes
+      -- No editor background, so the terminal's background shows through
       custom_highlights = function()
         return { Normal = { bg = "NONE" }, NormalNC = { bg = "NONE" } }
       end,

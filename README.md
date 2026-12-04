@@ -95,7 +95,7 @@ Rearrange Dock:
 - Chrome
 - Claude
 - Mail
-- Ghostty
+- Rex
 - Obsidian
 
 ### Chrome

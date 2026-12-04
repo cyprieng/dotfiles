@@ -1,9 +1,6 @@
 # Keyboard layout
 cask "qwerty-fr"
 
-# Install ghostty 
-cask "ghostty"
-
 # Install neovim
 brew "neovim"
 
@@ -21,7 +18,6 @@ brew "fd"
 brew "git-delta"
 brew "hunk"
 brew "fzf"
-brew "tmux"
 brew "bat"
 brew "jq"
 brew "zoxide"
@@ -41,7 +37,6 @@ brew "watchexec"
 brew "lnav"
 brew "commitizen"
 brew "httpie"
-brew "tmux-xpanes"
 brew "gh"
 brew "kubectx"
 tap "tw93/tap"

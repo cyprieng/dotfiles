@@ -1,7 +1,7 @@
 ---
 name: diff-pane
 description: >-
-  Open the Hunk diff of the work under review in a new tmux or Rex pane next to
+  Open the Hunk diff of the work under review in a new Rex pane next to
   the current one: the right repo or worktree, compared against the right base
   branch. Use when the user wants to see or review the diff in Hunk, or mentions
   "ouvre le diff", "ouvre hunk", "montre-moi le diff", "diff pane".
@@ -37,28 +37,16 @@ the right of the current one. The pane runs the user's interactive zsh, so the
    `hD` fetches the parent and diffs from its merge-base, uncommitted changes
    included, so only what the branch adds shows up.
 
-3. **Open the pane and run the command in it.** Pick the multiplexer from the
-   environment:
+3. **Open the pane and run the command in it:**
 
-   - **`$TMUX` is set** (checked first: a tmux started from Rex inherits the
-     Rex variables):
+   ```bash
+   block=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right -c "<dir>" --json | jq -r '.block_ids[0]')
+   rex send -s "$REX_BLOCK" -b "$block" "<command>"
+   rex send-key -s "$REX_BLOCK" -b "$block" enter
+   ```
 
-     ```bash
-     pane=$(tmux split-window -h -c "<dir>" -P -F '#{pane_id}')
-     tmux send-keys -t "$pane" -l "<command>"
-     tmux send-keys -t "$pane" Enter
-     ```
-
-   - **Otherwise, `$REX_BLOCK` is set:**
-
-     ```bash
-     block=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right -c "<dir>" --json | jq -r '.block_ids[0]')
-     rex send -s "$REX_BLOCK" -b "$block" "<command>"
-     rex send-key -s "$REX_BLOCK" -b "$block" enter
-     ```
-
-   - **Neither is set:** don't open anything; give the user the `cd <dir> && <command>`
-     line to run.
+   If `$REX_BLOCK` is not set, don't open anything; give the user the
+   `cd <dir> && <command>` line to run.
 
 4. **Report** in one line: the directory and the command.
 
@@ -68,6 +56,6 @@ the right of the current one. The pane runs the user's interactive zsh, so the
   that directory.
 
 - Never touch the repo: no checkout, pull, commit or stash. `hD` only fetches.
-- Do NOT run any tmux or rex command other than the split and the keys sent to
+- Do NOT run any rex command other than the split and the keys sent to
   the new pane (no closing, killing or resizing panes).
 - If the split fails, report the error verbatim with the line to run manually.

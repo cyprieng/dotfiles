@@ -188,10 +188,6 @@ run = "move-node-to-workspace 1"
 
 # Dev
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-run = "move-node-to-workspace 2"
-
-[[on-window-detected]]
 if.app-id = 'com.superlogical.rex'
 run = "move-node-to-workspace 2"
 

@@ -144,31 +144,11 @@ return {
     event = { "BufReadPre *.png,*.jpg,*.jpeg,*.gif,*.webp,*.avif" },
     config = function()
       require("image").setup({
-        tmux_show_only_in_active_window = true,
         -- nil = use natural size (up to window bounds); scale_factor enlarges display
         max_width_window_percentage = nil,
         max_height_window_percentage = nil,
         scale_factor = 1.5,
       })
-      -- tmux focus events don't reliably reach Neovim on window switch, so poll
-      -- the pane's window state to let image.nvim hide images in other windows
-      if vim.env.TMUX then
-        local was_active = true
-        local function poll()
-          local cmd = { "tmux", "display-message", "-p", "-t", vim.env.TMUX_PANE, "#{window_active}" }
-          vim.system(cmd, { text = true }, function(res)
-            local is_active = vim.trim(res.stdout or "") == "1"
-            if res.code == 0 and is_active ~= was_active then
-              was_active = is_active
-              vim.schedule(function()
-                vim.api.nvim_exec_autocmds(is_active and "FocusGained" or "FocusLost", {})
-              end)
-            end
-            vim.defer_fn(poll, 1000)
-          end)
-        end
-        vim.defer_fn(poll, 1000)
-      end
     end,
   },
 

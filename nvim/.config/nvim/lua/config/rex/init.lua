@@ -1,9 +1,9 @@
--- Helpers around the rex CLI, used when Neovim runs in a Rex pane outside tmux
+-- Helpers around the rex CLI, used when Neovim runs in a Rex pane
 local M = {}
 
 ---@return boolean
 function M.enabled()
-  return vim.env.REX_BLOCK ~= nil and vim.env.TMUX == nil
+  return vim.env.REX_BLOCK ~= nil
 end
 
 ---@param args string[]

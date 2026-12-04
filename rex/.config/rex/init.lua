@@ -1,4 +1,4 @@
--- Neovim <-> Rex navigation, same keys as tmux + smart-splits.
+-- Neovim <-> Rex navigation with smart-splits.
 -- Ctrl+h/j/k/l move between panes and Shift+arrows resize them; when Neovim is
 -- in the foreground the key goes to it, and smart-splits-backend-rex hands off
 -- to Rex at the edge of the Neovim layout.
@@ -33,7 +33,7 @@ end
 rex.action({
   name = "smart_splits_resize",
   title = "Smart Splits: Resize Pane",
-  -- Fire again on key repeat, same as tmux. Covers a Rex pane and Neovim,
+  -- Fire again on key repeat. Covers a Rex pane and Neovim,
   -- which receives the key through pane.send_key on each repeat.
   repeats = true,
   run = function(ctx, args)
@@ -49,8 +49,7 @@ for _, direction in ipairs({ "left", "down", "up", "right" }) do
   rex.bind("shift+" .. direction, "smart_splits_resize", { key = "shift+" .. direction, direction = direction })
 end
 
--- Same escape sequences as the Ghostty config; zsh bindkeys and Neovim
--- keymaps expect these exact bytes.
+-- zsh bindkeys and Neovim keymaps expect these exact bytes.
 local sequences = {
   ["cmd+left"] = "\27OH", -- Home
   ["cmd+right"] = "\27OF", -- End

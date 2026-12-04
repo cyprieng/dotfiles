@@ -1,8 +1,5 @@
--- Listen on a tmux / Rex window-scoped socket for remote control (skip in nested neovim)
-if vim.env.TMUX and not vim.env.NVIM then
-  local window_id = vim.fn.system("tmux display-message -p -t \"$TMUX_PANE\" '#{window_id}'"):gsub("%s+", "")
-  pcall(vim.fn.serverstart, "/tmp/nvim-tmux-" .. window_id .. ".sock")
-elseif require("config.rex").enabled() and not vim.env.NVIM then
+-- Listen on a Rex window-scoped socket for remote control (skip in nested neovim)
+if require("config.rex").enabled() and not vim.env.NVIM then
   vim.system({ "rex", "whoami", "--json" }, { text = true }, function(res)
     local ok, whoami = pcall(vim.json.decode, res.stdout or "")
     if res.code == 0 and ok and whoami.window_id then

@@ -2,15 +2,14 @@
 name: pane-agent
 description: >-
   Interview the user about a task, write a concise brief, then open a new
-  tmux or Rex pane side-by-side and launch claude, codex or cursor-agent in it with
+  Rex pane side-by-side and launch claude, codex or cursor-agent in it with
   the brief as the initial prompt. Use when the user wants to delegate a task
   to a new agent instance in a new pane, or mentions "écris un brief et lance",
   "ouvre un pane avec ce brief", "lance claude/codex/cursor dans un nouveau pane".
 ---
 
 Turn a task idea into a brief, then hand it off to a fresh `claude`, `codex` or
-`cursor-agent` instance running in a new pane next to the current one, in
-whichever multiplexer the current session runs in (tmux or Rex).
+`cursor-agent` instance running in a new Rex pane next to the current one.
 
 ## Steps
 
@@ -38,28 +37,16 @@ whichever multiplexer the current session runs in (tmux or Rex).
 5. **Open a side-by-side shell pane and type the launch command into it,**
    with the brief as the tool's initial prompt argument. The pane runs a
    regular shell, so quitting the agent drops back to a prompt instead of
-   closing the pane, and the command stays in the shell history. Pick the
-   multiplexer from the environment:
+   closing the pane, and the command stays in the shell history:
 
-   - **`$TMUX` is set** (checked first: a tmux started from Rex inherits the
-     Rex variables):
+   ```bash
+   block=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right -c "$PWD" --json | jq -r '.block_ids[0]')
+   rex send -s "$REX_BLOCK" -b "$block" "claude \"\$(cat '<brief-file>')\""
+   rex send-key -s "$REX_BLOCK" -b "$block" enter
+   ```
 
-     ```bash
-     pane=$(tmux split-window -h -c "$PWD" -P -F '#{pane_id}')
-     tmux send-keys -t "$pane" -l "claude \"\$(cat '<brief-file>')\""
-     tmux send-keys -t "$pane" Enter
-     ```
-
-   - **Otherwise, `$REX_BLOCK` is set:**
-
-     ```bash
-     block=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right -c "$PWD" --json | jq -r '.block_ids[0]')
-     rex send -s "$REX_BLOCK" -b "$block" "claude \"\$(cat '<brief-file>')\""
-     rex send-key -s "$REX_BLOCK" -b "$block" enter
-     ```
-
-   - **Neither is set:** don't open anything; report the brief file path so
-     the user can launch it manually.
+   If `$REX_BLOCK` is not set, don't open anything; report the brief file path
+   so the user can launch it manually.
 
    Swap `claude` for `codex` or `cursor-agent` if that tool was picked. Keep the
    working directory option (`-c "$PWD"`) so the new pane starts in the
@@ -76,7 +63,7 @@ whichever multiplexer the current session runs in (tmux or Rex).
   vague brief handed to a fresh agent wastes more time than the questions
   cost.
 - Do NOT write the brief file anywhere outside `/tmp/`.
-- Do NOT run any tmux or rex command other than the split and the keys sent
+- Do NOT run any rex command other than the split and the keys sent
   to the new pane above (no closing/killing panes, no resizing, no touching
   other windows).
 - If the split fails, report the brief file path and the error verbatim so

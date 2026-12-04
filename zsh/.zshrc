@@ -64,7 +64,8 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' menu no
 # custom fzf flags
 # NOTE: fzf-tab does not follow FZF_DEFAULT_OPTS by default
-zstyle ':fzf-tab:*' fzf-flags --color=fg:1,fg+:2
+zstyle ':fzf-tab:*' fzf-flags --color=fg:1,fg+:2 --border=rounded --border-label=' completion ' --margin=0,2 --padding=0,1 --input-border=rounded --list-border=rounded
+zstyle ':fzf-tab:*' fzf-min-height 20
 # To make fzf-tab follow FZF_DEFAULT_OPTS.
 # NOTE: This may lead to unexpected behavior since some flags break this plugin. See Aloxaf/fzf-tab#455.
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
@@ -72,15 +73,6 @@ zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' switch-group '<' '>'
 # remove default prefix (·) before completion items
 zstyle ':fzf-tab:*' prefix ''
-# use tmux popup for fzf
-zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
-# Min size apply to all command
-zstyle ':fzf-tab:*' popup-min-size 200 8
-# Outside tmux (Rex) there is no popup: draw fzf inline as a framed window
-if [[ -z "$TMUX" ]]; then
-  zstyle ':fzf-tab:*' fzf-flags --color=fg:1,fg+:2 --border=rounded --border-label=' completion ' --margin=0,2 --padding=0,1 --input-border=rounded --list-border=rounded
-  zstyle ':fzf-tab:*' fzf-min-height 20
-fi
 # preview directory's content with eza when completing cd
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
 # Preview command
@@ -90,50 +82,14 @@ zstyle ':fzf-tab:complete:-command-:*' fzf-preview \
 # Aliases
 export DOTFILES_DIRECTORY="$HOME/dotfiles"
 alias dotfiles="cd $DOTFILES_DIRECTORY && nvim"
-alias tt="tmux new-session -A -D"
 alias v="nvim"
 
-# Before exiting the last pane of a session, switch tmux to another session
-# (or create one). Hooks don't run when it would kill the tmux server.
-_tmux_switch_on_last_exit() {
-  [[ -z "$TMUX" ]] && return
-  command -v tmux >/dev/null || return
-
-  local windows panes
-  windows=$(tmux display-message -p '#{session_windows}' 2>/dev/null) || return
-  panes=$(tmux display-message -p '#{window_panes}' 2>/dev/null) || return
-  [[ "$windows" == "1" && "$panes" == "1" ]] || return
-
-  local current other
-  current=$(tmux display-message -p '#{session_name}' 2>/dev/null) || return
-  other=$(
-    tmux list-sessions -F '#{session_last_attached} #{session_name}' 2>/dev/null |
-      sort -rn |
-      awk -v cur="$current" '$2 != cur { print $2; exit }'
-  )
-
-  if [[ -n "$other" ]]; then
-    tmux switch-client -t "$other" 2>/dev/null
-  else
-    local new_session
-    new_session=$(tmux new-session -d -P -F '#{session_name}' -c "$PWD" 2>/dev/null) || return
-    tmux switch-client -t "$new_session" 2>/dev/null
-  fi
-}
-if [[ -o interactive ]] && [[ -n "$TMUX" ]]; then
-  trap '_tmux_switch_on_last_exit' EXIT
-fi
-
-# Send commands to the Neovim instance in the same tmux / Rex window
+# Send commands to the Neovim instance in the same Rex window
 nvr() {
-  local sock
-  if [[ -n "$TMUX" ]]; then
-    sock="/tmp/nvim-tmux-$(tmux display-message -p -t "$TMUX_PANE" '#{window_id}').sock"
-  elif [[ -n "$REX_BLOCK" ]]; then
-    local window_id=$(rex whoami --json 2>/dev/null | jq -r '.window_id // empty')
-    sock="/tmp/nvim-rex-${window_id#window:}.sock"
-  fi
-  if [[ ! -S "$sock" ]]; then
+  local window_id sock
+  [[ -n "$REX_BLOCK" ]] && window_id=$(rex whoami --json 2>/dev/null | jq -r '.window_id // empty')
+  sock="/tmp/nvim-rex-${window_id#window:}.sock"
+  if [[ -z "$window_id" || ! -S "$sock" ]]; then
     echo "No Neovim instance found in this window"
     return 1
   fi
@@ -252,21 +208,19 @@ function docker() {
   fi
 }
 
-# I want clear to also clear the scrollback in tmux or nvim
+# I want clear to also clear the scrollback in nvim
 if [[ -n "$NVIM" ]]; then
   alias clear='command clear && nvim --server "$NVIM" --remote-send "<Cmd>set scrollback=1 | sleep 100m | set scrollback=-1<CR>"'
-elif [ -n "$TMUX" ]; then
-  alias clear='clear && tmux clear-history'
 fi
 
 # Bind keys
 bindkey "^[e" redo
 
-# Home/End keys (for Ghostty Command+Left/Right)
+# Home/End keys (Command+Left/Right, sent by the Rex config)
 bindkey "^[OH" beginning-of-line
 bindkey "^[OF" end-of-line
 
-# Word navigation (for Ghostty Alt+Left/Right)
+# Word navigation (Alt+Left/Right)
 bindkey "^[[1;3D" backward-word
 bindkey "^[[1;3C" forward-word
 

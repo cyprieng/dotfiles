@@ -235,14 +235,10 @@ map("n", "<leader>S", function()
   require("snacks").scratch.select()
 end, { desc = "Select Scratch Buffer" })
 
--- Open lazygit in a tmux popup, a Rex float, or a snacks float
+-- Open lazygit in a Rex float, or a snacks float
 local function lazygit(args)
   args = args or {}
-  if vim.env.TMUX then
-    local popup = { "tmux", "display-popup", "-E", "-e", "NVIM=" .. vim.v.servername }
-    vim.list_extend(popup, { "-w", "90%", "-h", "90%", "-d", vim.fn.getcwd(), "--", "lazygit" })
-    vim.system(vim.list_extend(popup, args))
-  elseif require("config.rex").enabled() then
+  if require("config.rex").enabled() then
     local cmd = vim.list_extend({ "env", "NVIM=" .. vim.v.servername, "lazygit" }, args)
     require("config.rex").float(cmd, vim.fn.getcwd())
   else
@@ -276,6 +272,16 @@ map({ "n", "x" }, "<leader>gY", function()
     notify = false,
   })
 end, { desc = "Git Browse (copy)" })
+
+-- Send @path#Ln references to a coding agent in the current Rex window
+local function send_to_agent(what)
+  return function()
+    require("config.rex.agent").send(what)
+  end
+end
+map({ "n", "x" }, "<leader>at", send_to_agent("this"), { desc = "Send This" })
+map("n", "<leader>af", send_to_agent("file"), { desc = "Send File" })
+map("x", "<leader>av", send_to_agent("selection"), { desc = "Send Visual Selection" })
 
 -- quit
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
@@ -311,7 +317,7 @@ map({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)")
 map("n", "<c-p>", "<Plug>(YankyPreviousEntry)")
 map("n", "<c-n>", "<Plug>(YankyNextEntry)")
 
--- Resize the focused edgy panel, otherwise the split / tmux / Rex pane
+-- Resize the focused edgy panel, otherwise the split / Rex pane
 local function resize(dim, delta, fallback)
   return function()
     local win = require("edgy").get_win()

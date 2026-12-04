@@ -1,6 +1,5 @@
 -- Menu bar indicator for each terminal whose Dock icon has a badge (unseen activity)
 local apps = {
-	{ name = "Ghostty", icon = "👻", autosave = "ghosttyIndicator" },
 	{ name = "Rex Beta", icon = "🦖", autosave = "rexIndicator" },
 }
 

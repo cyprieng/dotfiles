@@ -13,7 +13,7 @@ alwaysApply: true
 # Neovim remote control
 
 `nvr` is a zsh function that targets the user's Neovim instance in the same
-tmux or Rex window. Use it to open files when requested:
+Rex window. Use it to open files when requested:
 
 - `nvr --remote <file>` — open a file in the current tab.
 - `nvr --remote-tab <file>` — open a file in a new tab when requested.

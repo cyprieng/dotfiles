@@ -8,8 +8,8 @@ SHELL := /bin/bash
         setup setup-common setup-macos setup-linux tools \
         update clean backup extra
 
-PACKAGES_MACOS := aerospace agents bettertouchtool claude codex colima commitizen cursor ghostty git gnupg hammerspoon k9s karabiner lazygit nvim rex sqlfluff tmux zsh mise hunk
-PACKAGES_LINUX := zsh nvim tmux agents git lazygit k9s mise sqlfluff commitizen ghostty claude codex cursor i3 polybar picom rofi hunk
+PACKAGES_MACOS := aerospace agents bettertouchtool claude codex colima commitizen cursor git gnupg hammerspoon k9s karabiner lazygit nvim rex sqlfluff zsh mise hunk
+PACKAGES_LINUX := zsh nvim agents git lazygit k9s mise sqlfluff commitizen claude codex cursor i3 polybar picom rofi hunk
 
 help:
 	@echo "Available commands:"
@@ -149,9 +149,6 @@ deps-linux:
 	@sudo apt-get install -y /tmp/chrome.deb
 	@rm /tmp/chrome.deb
 
-	@echo "Installing Ghostty..."
-	@/bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
-
 	@echo "Installing Obsidian..."
 	@OBSIDIAN_URL=$$(curl -s https://api.github.com/repos/obsidianmd/obsidian-releases/releases/latest | grep -o 'https://[^"]*amd64\.deb' | head -1); \
 		curl -L -o /tmp/obsidian.deb "$$OBSIDIAN_URL"; \
@@ -190,13 +187,6 @@ tools:
 # ==============================================================================
 
 setup-common:
-	# Install tmux catpuccin
-	@echo "Installing tmux plugins..."
-	@[ -d ~/.config/tmux/plugins/catppuccin ] || (mkdir -p ~/.config/tmux/plugins/catppuccin && git clone -b v2.1.3 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux)
-
-	# Ensure tmux tpm is installed
-	@[ -d ~/.config/tmux/plugins/tpm ] || (mkdir -p ~/.config/tmux/plugins && git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm)
-
 	# GH
 	@echo "Setting up GitHub..."
 	@gh auth status >/dev/null 2>&1 || gh auth login

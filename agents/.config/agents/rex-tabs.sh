@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Names the tabs of a Rex session after the agents in them, as the tmux status
-# line does: agents only label their own pane (agent-state.sh), and this listener
+# Names the tabs of a Rex session after the agents in them: agents only label
+# their own pane (agent-state.sh), and this listener
 # derives every tab name from the session's current panes each time its layout
 # changes, so moving, closing or renaming a pane is picked up at once.
 #
