@@ -4,10 +4,10 @@
 # derives every tab name from the session's current panes each time its layout
 # changes, so moving, closing or renaming a pane is picked up at once.
 #
-# A tab shows the label of its newest agent pane (block IDs sort by creation).
-# A tab without agent gets its default name back only when it shows a name this
-# listener gave it or the name of an agent living elsewhere: a tab renamed by
-# hand is left alone.
+# A tab shows the label of its newest agent pane (block IDs sort by creation),
+# or its default name without agent. Only tabs on their default name, a name
+# this listener gave them or the name of an agent are touched: a tab renamed by
+# hand is left alone until its name is cleared.
 #
 # Usage: rex-tabs.sh <block>
 #        started by agent-state.sh on every hook with the agent's block; a second
@@ -39,12 +39,14 @@ name_tabs() {
     [$b.blocks[] | select(.label | test("^(shell|Block [0-9a-f]{8}|claude code|codex|cursor agent)$"; "i") | not)] as $agents
     | [$w.windows[]
       | .window_id as $id | .label as $label
+      # Rex shows an empty label as `Window <end of ID>`
+      | ("Window " + $id[-8:]) as $default
       | ([$agents[] | select(.window_id == $id)] | sort_by(.block_id) | last | .label) as $title
-      | if $title then {$id, $label, want: $title}
-        elif $owned[$id] == $label or any($agents[]; .label == $label) then {$id, $label, want: ""}
+      | if $label == $default or $owned[$id] == $label or any($agents[]; .label == $label)
+        then {$id, $label, $title, want: ($title // $default)}
         else empty end]
-    | {set: [.[] | select(.want != .label) | [.id, .want]],
-       owned: [.[] | select(.want != "") | {key: .id, value: .want}] | from_entries}')
+    | {set: [.[] | select(.want != .label) | [.id, .title // ""]],
+       owned: [.[] | select(.title) | {key: .id, value: .title}] | from_entries}')
   owned=$(jq -c .owned <<<"$plan")
   jq -r '.set[] | @tsv' <<<"$plan" | while IFS=$'\t' read -r window title; do
     rex api call -s "$session" session.set_window_label \
