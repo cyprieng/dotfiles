@@ -1,6 +1,6 @@
 -- Menu bar indicator for each terminal whose Dock icon has a badge (unseen activity)
 local apps = {
-	{ name = "Rex Beta", icon = "🦖", autosave = "rexIndicator" },
+	{ name = "Rex", icon = "🦖", autosave = "rexIndicator" },
 }
 
 local dockBadge = require("dock-badge")
