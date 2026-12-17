@@ -3,14 +3,43 @@ export VISUAL="nvim"
 export PAGER="bat"
 export BAT_PAGER="less -R"
 export EDITOR="$VISUAL"
-export GPG_TTY=$(tty)
+export GPG_TTY=$TTY
 export PATH="$HOME/.local/share/mise/shims:/usr/local/bin/:$HOME/.local/bin:$PATH"
 if [[ "$OSTYPE" == "darwin"* ]]; then
   export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 fi
 
+# Load .zshrc_secrets.sh if it exists
+[ -f "$HOME/.zshrc_secrets.sh" ] && source "$HOME/.zshrc_secrets.sh"
+
+# Load brew (static equivalent of `brew shellenv`, which costs a subprocess)
+if [[ "$OSTYPE" == darwin* ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew" HOMEBREW_REPOSITORY="/opt/homebrew"
+elif [[ "$OSTYPE" == linux* ]]; then
+  export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew" HOMEBREW_REPOSITORY="/home/linuxbrew/.linuxbrew/Homebrew"
+fi
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
+  export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
+  typeset -U path fpath
+  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
+  fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+  [ -z "${MANPATH-}" ] || export MANPATH=":${MANPATH#:}"
+  export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
+fi
+
+# Source a tool's init script, regenerated only when its binary changes
+_cached_init() {
+  local name=$1 bin=${commands[$1]} cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/$1-init.zsh
+  shift
+  [[ -n $bin ]] || return
+  if [[ ! -s $cache || $bin -nt $cache ]]; then
+    mkdir -p ${cache:h} && "$bin" "$@" >| $cache
+  fi
+  source $cache
+}
+
 # Direnv (auto-allow in ~/projects)
-eval "$(direnv hook zsh)"
+_cached_init direnv hook zsh
 functions[_direnv_hook_orig]=$functions[_direnv_hook]
 _direnv_hook() {
   if [[ "$PWD" == "$HOME/projects"* ]] && direnv status 2>/dev/null | grep -q "Found RC allowed [^0]"; then
@@ -18,16 +47,6 @@ _direnv_hook() {
   fi
   _direnv_hook_orig
 }
-
-# Load .zshrc_secrets.sh if it exists
-[ -f "$HOME/.zshrc_secrets.sh" ] && source "$HOME/.zshrc_secrets.sh"
-
-# Load brew
-if [[ "$OSTYPE" == darwin* ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [[ "$(uname)" == "Linux" ]]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
 
 # Load zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -270,10 +289,10 @@ precmd() {
 }
 
 # Load zoxide
-eval "$(zoxide init zsh --cmd cd)"
+_cached_init zoxide init zsh --cmd cd
 
 # Atuin
-eval "$(atuin init zsh)"
+_cached_init atuin init zsh
 
 # FZF theme
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
@@ -312,8 +331,5 @@ fi
 unset _stale_zcompdump
 
 # Completions
+# kubectl, gh, mise, k9s: provided by Homebrew in site-functions
 command -v docker >/dev/null 2>&1 && compdef _docker docker
-command -v kubectl >/dev/null 2>&1 && source <(timeout 5 kubectl completion zsh 2>/dev/null)
-command -v gh >/dev/null 2>&1 && source <(timeout 5 gh completion -s zsh 2>/dev/null)
-command -v mise >/dev/null 2>&1 && source <(timeout 5 mise completion zsh 2>/dev/null)
-command -v k9s >/dev/null 2>&1 && source <(timeout 5 k9s completion zsh 2>/dev/null)
