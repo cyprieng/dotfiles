@@ -35,3 +35,6 @@ nothing was. Never delete my notes.
   that line, never guess it from the text.
 - Answer each note only in Hunk, on its thread. In the chat, give a one-line general summary,
   never the answers again.
+- Format replies for reading: one idea per paragraph, blank line between them. Send them with
+  `comment apply --stdin` (JSON, real "\n") or `--summary $'…\n\n…'`, never a literal "\n"
+  inside double quotes.
