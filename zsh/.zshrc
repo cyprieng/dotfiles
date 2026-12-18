@@ -2,6 +2,8 @@
 export VISUAL="nvim"
 export PAGER="bat"
 export BAT_PAGER="less -R"
+export BAT_THEME_DARK="Catppuccin Frappe"
+export BAT_THEME_LIGHT="Catppuccin Latte"
 export EDITOR="$VISUAL"
 export GPG_TTY=$TTY
 export PATH="$HOME/.local/share/mise/shims:/usr/local/bin/:$HOME/.local/bin:$PATH"
@@ -294,7 +296,7 @@ _cached_init zoxide init zsh --cmd cd
 # Atuin
 _cached_init atuin init zsh
 
-# FZF theme
+# FZF: terminal palette, so it follows the light/dark theme
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --info=inline-right \
   --bind alt-up:preview-up,alt-down:preview-down \
@@ -302,22 +304,7 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --ansi \
   --layout=reverse \
   --border=none \
-  --color=bg+:#2d3f76 \
-  --color=bg:#1e2030 \
-  --color=border:#589ed7 \
-  --color=fg:#c8d3f5 \
-  --color=gutter:#1e2030 \
-  --color=header:#ff966c \
-  --color=hl+:#65bcff \
-  --color=hl:#65bcff \
-  --color=info:#545c7e \
-  --color=marker:#ff007c \
-  --color=pointer:#ff007c \
-  --color=prompt:#65bcff \
-  --color=query:#c8d3f5:regular \
-  --color=scrollbar:#589ed7 \
-  --color=separator:#ff966c \
-  --color=spinner:#ff007c \
+  --color=16 \
 "
 
 # Load zfunc and compinit (optimized: only once per day)

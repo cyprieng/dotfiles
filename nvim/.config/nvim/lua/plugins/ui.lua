@@ -15,7 +15,8 @@ return {
     name = "catppuccin",
     priority = 1000,
     opts = {
-      flavour = "frappe",
+      flavour = "auto",
+      background = { light = "latte", dark = "frappe" },
       -- No editor background, so the terminal's background shows through
       custom_highlights = function()
         return { Normal = { bg = "NONE" }, NormalNC = { bg = "NONE" } }

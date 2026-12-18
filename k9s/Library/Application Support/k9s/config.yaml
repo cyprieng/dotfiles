@@ -7,7 +7,7 @@ k9s:
   noExitOnCtrlC: false
   portForwardAddress: localhost
   ui:
-    skin: catppuccin-frappe
+    skin: terminal
     enableMouse: true
     headless: false
     logoless: false

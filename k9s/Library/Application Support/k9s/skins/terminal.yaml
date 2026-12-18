@@ -1,0 +1,93 @@
+# Only terminal colors, so k9s follows the terminal's light/dark theme
+k9s:
+  body:
+    fgColor: default
+    bgColor: default
+    logoColor: purple
+  prompt:
+    fgColor: default
+    bgColor: default
+    suggestColor: blue
+  help:
+    fgColor: default
+    bgColor: default
+    sectionColor: green
+    keyColor: blue
+    numKeyColor: purple
+  frame:
+    title:
+      fgColor: aqua
+      bgColor: default
+      highlightColor: purple
+      counterColor: yellow
+      filterColor: green
+    border:
+      fgColor: gray
+      focusColor: blue
+    menu:
+      fgColor: default
+      keyColor: blue
+      numKeyColor: purple
+    crumbs:
+      fgColor: black
+      bgColor: aqua
+      activeColor: yellow
+    status:
+      newColor: blue
+      modifyColor: aqua
+      addColor: green
+      pendingColor: yellow
+      errorColor: red
+      highlightColor: aqua
+      killColor: purple
+      completedColor: gray
+  info:
+    fgColor: yellow
+    sectionColor: default
+  views:
+    table:
+      fgColor: default
+      bgColor: default
+      cursorFgColor: black
+      cursorBgColor: aqua
+      markColor: yellow
+      header:
+        fgColor: yellow
+        bgColor: default
+        sorterColor: aqua
+    xray:
+      fgColor: default
+      bgColor: default
+      cursorColor: aqua
+      cursorTextColor: black
+      graphicColor: purple
+    charts:
+      bgColor: default
+      chartBgColor: default
+      dialBgColor: default
+      defaultDialColors: [green, red]
+      defaultChartColors: [green, red]
+      resourceColors:
+        cpu: [purple, blue]
+        mem: [yellow, red]
+    yaml:
+      keyColor: blue
+      valueColor: default
+      colonColor: gray
+    logs:
+      fgColor: default
+      bgColor: default
+      indicator:
+        fgColor: blue
+        bgColor: default
+        toggleOnColor: green
+        toggleOffColor: gray
+  dialog:
+    fgColor: default
+    bgColor: default
+    buttonFgColor: black
+    buttonBgColor: gray
+    buttonFocusFgColor: black
+    buttonFocusBgColor: aqua
+    labelFgColor: yellow
+    fieldFgColor: default

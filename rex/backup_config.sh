@@ -14,10 +14,15 @@ SKIP=(
 	"SUHasLaunchedBefore"
 	"SULastCheckTime"
 	"SUUpdateGroupIdentifier"
+	"Shortcuts.newSessionSwapPrompt"
+	"Shortcuts.tabMoveArrowsPrompt"
+	"Workspace.activityGroupingResetToPriority"
 	"Workspace.lastFocusedSession"
+	"Workspace.launchKeyboardLayoutID"
 	"Workspace.programActivitySeen"
 	"Workspace.sidebarWidth"
 	"rex.local-server.cached-route"
+	"rex.server.hosted-web-client-origin-removed"
 	"rex.sync.hosts-migrated"
 )
 
