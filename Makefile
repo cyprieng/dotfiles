@@ -258,11 +258,9 @@ setup-common:
 	fi
 
 setup-macos: setup-common
-	# Better touch tool
-	# The plist cannot be a symlink, so we need to copy it
+	# BetterTouchTool keeps its config in a live SQLite store, so only an exported preset is versioned
 	@echo "Setting up BetterTouchTool..."
-	@killall "BetterTouchTool" >/dev/null 2>&1 || true
-	@cp bettertouchtool/Library/Preferences/com.hegenberg.BetterTouchTool.plist ~/Library/Preferences/com.hegenberg.BetterTouchTool.plist
+	@./bettertouchtool/restore_config.sh
 
 	# Rex settings set through its UI (preferences domain, not a config file)
 	@echo "Setting up Rex..."

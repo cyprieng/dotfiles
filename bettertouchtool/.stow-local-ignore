@@ -1,3 +1,3 @@
-Library/Preferences
 backup_config.sh
-.gitignore
+restore_config.sh
+Default.bttpreset

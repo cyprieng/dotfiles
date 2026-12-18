@@ -1,17 +1,22 @@
-#!/bin/zsh
+#!/bin/bash
+
+set -eo pipefail
 
 # Current directory
 BASEDIR=$(realpath "$(dirname "$0")")
 
-# Get Plist
-cp ~/Library/Preferences/com.hegenberg.BetterTouchTool.plist "$BASEDIR/Library/Preferences/com.hegenberg.BetterTouchTool.plist"
+PRESET="Default"
+OUT="$BASEDIR/$PRESET.bttpreset"
 
-# Remove old data
-BTT_DIR="$BASEDIR/Library/Application Support/BetterTouchTool"
-lastconfig=$(ls "$BTT_DIR" | grep "btt_data_store" | grep -v "tmp_backup" | grep -- "-wal$" | sort | tail -1 | sed 's/-wal$//')
-[[ -n $lastconfig ]] || { echo "No BTT data store found, skipping cleanup"; exit 1; }
-for file in "$BTT_DIR"/btt_data_store*(N); do
-  if [[ $file != *"$lastconfig"* ]]; then
-    rm "$file"
-  fi
-done
+EXPORT=$(mktemp -d)
+trap 'rm -rf "$EXPORT"' EXIT
+osascript -e "tell application \"BetterTouchTool\" to export_preset \"$PRESET\" outputPath \"$EXPORT/preset.bttpreset\" compress false includeSettings true" >/dev/null
+
+# Each export gets a random UUID and carries runtime state: pin the one and drop the other to keep diffs clean
+uuid=$(osascript -e "tell application \"BetterTouchTool\" to get_preset_details \"$PRESET\"" | jq -r '.[0].uuid')
+jq --arg uuid "$uuid" '
+	.BTTPresetUUID = $uuid
+	| del(.BTTGeneralSettings | .BTTNumberOfStarts, .BTTLastClamshellState, .BTTDidRegisterForUpdateStats, .BTTTouchBarVisible, .BTTForcedHidden)
+' "$EXPORT/preset.bttpreset" >"$OUT"
+
+echo "✓ BetterTouchTool preset saved to bettertouchtool/$PRESET.bttpreset"

@@ -1,0 +1,619 @@
+{
+  "BTTPresetName": "Default",
+  "BTTPresetColor": "242.250000, 98.515000, 26.647500, 255.000000",
+  "BTTGeneralSettings": {
+    "BTTShowBTTWhenControlStripHidden": true,
+    "BSTTopMissionControlTreshold": 34,
+    "BTTNotchBarNotchWidgetModeShowMiniMenubar": true,
+    "BTTDrawingAreaWidth": 915,
+    "BSTLeftHalfBlock": true,
+    "showMagicMouseTab": true,
+    "BSTRightHalfBlock": true,
+    "BSTSnapAreaDefaultHighlightColor": "92.625563, 122.647995, 161.664347, 56.100000",
+    "BTTCMOnTop": true,
+    "BTTFreeSpaceAfterBTT": 20,
+    "BTTShowControlStrip": true,
+    "disableScrollingIf3": true,
+    "BSTMemorySaver": true,
+    "BTTCopyImgurURLToClipboard": true,
+    "BSTSnapAreaDefaultPictoDistanceFromLeft": 0.10000000000000001,
+    "snapBottomRight": true,
+    "BTTTouchBarAnimateGroups": true,
+    "BTTNotchBarNotchMenubarModeHideRightScrollable": true,
+    "BTTEnableUsageLogging": true,
+    "SIRIMouseSpeed": 1,
+    "BTTForceNormalClickPressure": 150,
+    "BTTForceForceClickPressure4F": 650,
+    "SIRIScrollSpeed": 1,
+    "BTTTouchBarFontSize": 15,
+    "BTTNotchBarNotchWidgetModeHideLeftFixed": false,
+    "BTTTouchBarHapticFeedbackRelease": 0,
+    "BTTConvertedDevices": true,
+    "disableScrollingIf2": true,
+    "BTTTapDragKeepDraggingModifier": 0,
+    "tpThreeFingerDoubleTapDelay": 0.5,
+    "BTTNoShortcutDelay": true,
+    "BTTStageManagerIncrease": true,
+    "BTTStageManagerLeaveGapEvenIfHiding": false,
+    "BSTSnapAreaDefaultDashedBorder": false,
+    "BTTAllowThumbIfAllFingersArePlacedSimultaneously": true,
+    "BTTNotchBarNotchMenubarModeShowOriginalStatusIcons": true,
+    "showDrawingsTab": true,
+    "BSTDontShowSnapAreasWhileModMoving": 0,
+    "BTTDrawingAreaHeight": 626,
+    "BTTTouchBarHapticFeedback": 0,
+    "BTTStageManagerLeftSnappingAreaIncreasePercentage": 0.125,
+    "showKeyboardTab": true,
+    "snapBottomLeft": true,
+    "BSTSnapAreaDefaultInvisible": false,
+    "BTTTapDragEndsOnLift": false,
+    "BTTDrawingRightMouse": true,
+    "BTTMovePastedToTop": true,
+    "BTTNotchBarStandardWidgetModeHideLeftFixed": false,
+    "BSTWindowGrabPosX": 67,
+    "BSTCornerRoundness": 40,
+    "BTTForceNormalClickPressure5F": 200,
+    "BTTNotchBarStandardMenubarModeHideLeftFixed": true,
+    "BSTSnapAreaDefaultAnimationDuration": 0.29999999999999999,
+    "showBTTRemoteTab": true,
+    "BTTForceForceClickPressure3F": 700,
+    "BTTHideFomControlStripWhenOpen": false,
+    "mmZoomRepeatDelay": 0.10000000000000001,
+    "BTTDefaultTBIconWidth": 22,
+    "BTTTiltWheelDelay": 0.45000000000000001,
+    "BTTNotchBarNotchWidgetModeShowOriginalStatusIcons": false,
+    "BTTNotchBarNotchMenubarModeHideLeftScrollable": true,
+    "BTTIgnoreTapsAfterTyping": false,
+    "BTTNotchBarNotchWidgetModeHideRightFixed": false,
+    "showSiriRemoteTab": true,
+    "BTTNotchBarStandardMenubarModeHideRightScrollable": false,
+    "BTTIMGURDefault": true,
+    "batteryWarning": false,
+    "BTTNotchBarNotchMenubarModeHideLeftFixed": true,
+    "BTTNotchBarShowOnStandardScreens": true,
+    "BTTNotchBarStandardWidgetModeHideLeftScrollable": false,
+    "BTTDismissIfNothingToShow": true,
+    "BTTTouchBarMouseModeClickBlock": true,
+    "snapTopLeft": true,
+    "BTTForceNormalClickPressure4F": 175,
+    "BTTMinDrawingMovement": 2,
+    "snapTopRight": true,
+    "BSTEnableEnhancementCheck": true,
+    "BSTSnapAreaDefaultBorderWidth": 3,
+    "BTTPathSampleSize": 100,
+    "BSTSnapAreaDefaultBorderColor": "0.000000, 0.000000, 0.000000, 255.000000",
+    "BSTSnapAreaDefaultCornerRadius": 20,
+    "twoFingerDoubleTapDelay": 0.5,
+    "BSTMoveTreshold": 2,
+    "BTTStageManagerIncreaseEvenIfHiding": true,
+    "BTTTwoFingerTipTapMinSpread": 0.029999999999999999,
+    "showTouchBarTab": true,
+    "BTTNotchBarNotchWidgetModeHideLeftScrollable": false,
+    "BTTForceForceHapticResponse": 13,
+    "BSTSnapAreaDefaultPictoSize": 0.69999999999999996,
+    "cornerSnap": true,
+    "BSTWindowGrabPosY": 10,
+    "BTTForceNormalClickPressure3F": 150,
+    "BTTExclude4FingerSequencesFromFiltering": true,
+    "BTTNotchBarStandardWidgetModeHideRightFixed": false,
+    "BTTTouchBarSupportEnabled": true,
+    "BTTURLCleanerAutoClean": true,
+    "BTTForceForceClickPressure2F": 700,
+    "useAppleRemotePlugin": false,
+    "BTRMouseSpeed": 1,
+    "BTTUseNewUI": true,
+    "BTTTouchBarKeepIconRatio": true,
+    "BTTForceNormalHapticResponse": 12,
+    "BTTFilterMagicMouseLeftRightEdge": true,
+    "BSTBrokenAPICheckDelay": 0.20000000000000001,
+    "BTTDefaultTBIconHeight": 22,
+    "BTTDrawingStrokeWidth": 4,
+    "BTTSelectedKeyboardTabIndex": 0,
+    "BTRScrollSpeed": 1,
+    "BTTMaxAllowedDrawingRotation": 30,
+    "BTTTpFourFingerSwipeSensitivity": 0.40000000000000002,
+    "BTTForceForceClickPressure": 700,
+    "BTTEnablePalmRecognition": true,
+    "BTTStageManagerLeftGapAbsolute": false,
+    "BTTDontRestartAfterSleep": true,
+    "BTTNotchBarStandardWidgetModeShowOriginalStatusIcons": false,
+    "BTTForceNormalClickPressure2F": 140,
+    "BTTThreeFingerTipTapMinSpread": 0.029999999999999999,
+    "BTTNotchBarStandardMenubarModeHideLeftScrollable": true,
+    "BTTTapDragEndsOnLiftTapWindow": 0.14999999999999999,
+    "BTTDaysToKeepHistory": 14,
+    "BTTTpThreeFingerSwipeSensitivity": 0.29999999999999999,
+    "showTrackpadTab": true,
+    "BTTNotchBarStandardWidgetModeHideRightScrollable": false,
+    "BTTStageManagerSnappingIncreaseAbsolute": false,
+    "BTTStageManagerLeftGapPercentage": 0.10000000000000001,
+    "BTTNotchBarStandardMenubarModeHideRightFixed": false,
+    "BTTFreeSpaceAfterESC": 10,
+    "BTTNotchBarStandardMenubarModeShowOriginalStatusIcons": true,
+    "BTTTouchBarUseMonoSpacedFont": true,
+    "BTTNotchBarNotchWidgetModeHideRightScrollable": false,
+    "showOtherTriggersTab": true,
+    "BTTStageManagerLeftSnappingAreaIncrease": 0,
+    "BSTPreventTopMissionControl": true,
+    "BTTDrawingsRestoreMousePosition": true,
+    "singleFingerTapRight": 0.050000000000000003,
+    "singleFingerTapLeft": 0.45000000000000001,
+    "BTTHandleThumbsRestingOnTopEdgeAndCorners": true,
+    "BSTBrokenAPICheckEnabled": false,
+    "BTTDrawingsHighlightStartPoint": true,
+    "BSTIncreaseSnappingArea": true,
+    "BTTShowControlStripItem": true,
+    "BTTAutoSwitchToOldKeyboardImplementation": true,
+    "BTTStageManagerLeaveGap": true,
+    "showNormalMiceTab": true,
+    "BTTAlwaysShowPresetIndicators": true,
+    "BTTShowESCWhenControlStripHidden": false,
+    "BSTDisableSnapAreas": false,
+    "BTTNotchBarNotchMenubarModeHideRightFixed": true,
+    "BSTSnapAreaDefaultBackgroundColor": "129.991390, 201.122858, 227.012328, 104.550000",
+    "BTTScreenshotOpenImgurInBrowser": true,
+    "BTTForceForceClickPressure5F": 600,
+    "BTTIgnoreTapsAfterTypingDelay": 0.5,
+    "BTTStageManagerLeftGap": 0,
+    "BSTSnapAreaDefaultShowPictogram": false,
+    "BSTSnapAreaDefaultPictoDistanceFromBottom": 0.10000000000000001
+  },
+  "BTTPresetUUID": "CF28C963-5CA4-46F9-9372-C905601F9181",
+  "BTTPresetContent": [
+    {
+      "BTTAppBundleIdentifier": "BT.G",
+      "BTTAppName": "Global",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTAppSpecificSettings": {
+        "BTTDisableGlobalTriggers": false
+      },
+      "BTTTriggers": [
+        {
+          "BTTLastUpdatedAt": 1758796269.5426779,
+          "BTTTriggerType": 113,
+          "BTTTriggerTypeDescriptionReadOnly": "Tapotement à gauche (maintien d'1 doigt)",
+          "BTTTriggerTypeDescription": "Tab on left",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "AD4AD013-392C-4EDD-9E8E-34B4B65E295B",
+          "BTTOrder": 0,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733383543.954119,
+              "BTTTriggerParentUUID": "AD4AD013-392C-4EDD-9E8E-34B4B65E295B",
+              "BTTIsPureAction": true,
+              "BTTUUID": "F31C06CC-9BA6-4305-BDE1-A707230C7A9A",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTShortcutToSend": "59,56,48",
+              "BTTOrder": 5
+            }
+          ],
+          "BTTGestureNotes": "Tab on left"
+        },
+        {
+          "BTTLastUpdatedAt": 1758796269.542623,
+          "BTTTriggerType": 101,
+          "BTTTriggerTypeDescriptionReadOnly": "Balayage vers la droite à 3 doigts",
+          "BTTTriggerTypeDescription": "Aerospace prev",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "6556DF8A-46DD-4FAE-8531-382B6DEDBACC",
+          "BTTOrder": 1,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1758796182.0335631,
+              "BTTTriggerParentUUID": "6556DF8A-46DD-4FAE-8531-382B6DEDBACC",
+              "BTTIsPureAction": true,
+              "BTTUUID": "827A1DED-A710-463F-8705-B58ABE281E3C",
+              "BTTPredefinedActionType": 206,
+              "BTTPredefinedActionName": "Exécuter un script shell  or  une tâche",
+              "BTTShellTaskActionScript": "/opt/homebrew/bin/aerospace workspace \"$(/opt/homebrew/bin/aerospace list-workspaces --monitor mouse --visible)\" && /opt/homebrew/bin/aerospace workspace prev",
+              "BTTShellTaskActionConfig": "/bin/bash:::-c:::-:::",
+              "BTTOrder": 11
+            }
+          ],
+          "BTTGestureNotes": "Aerospace prev"
+        },
+        {
+          "BTTLastUpdatedAt": 1758796273.186435,
+          "BTTTriggerType": 100,
+          "BTTTriggerTypeDescriptionReadOnly": "Balayage vers la gauche à 3 doigts",
+          "BTTTriggerTypeDescription": "Aerospace next",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "42EFD9D3-338F-410C-9D2B-4552607CF0BA",
+          "BTTOrder": 2,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1758796278.1714458,
+              "BTTTriggerParentUUID": "42EFD9D3-338F-410C-9D2B-4552607CF0BA",
+              "BTTIsPureAction": true,
+              "BTTUUID": "8BFC143B-8BEA-4B72-8687-2FAFE4FE1F8D",
+              "BTTPredefinedActionType": 206,
+              "BTTPredefinedActionName": "Exécuter un script shell  or  une tâche",
+              "BTTShellTaskActionScript": "/opt/homebrew/bin/aerospace workspace \"$(/opt/homebrew/bin/aerospace list-workspaces --monitor mouse --visible)\" && /opt/homebrew/bin/aerospace workspace next",
+              "BTTShellTaskActionConfig": "/bin/bash:::-c:::-:::",
+              "BTTOrder": 11
+            }
+          ],
+          "BTTGestureNotes": "Aerospace next"
+        },
+        {
+          "BTTLastUpdatedAt": 1758796269.5426459,
+          "BTTTriggerType": 114,
+          "BTTTriggerTypeDescriptionReadOnly": "Tapotement à droite (maintien d'1 doigt)",
+          "BTTTriggerTypeDescription": "Tab on right",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "E07B45BF-0050-4898-8735-066EE37EBB73",
+          "BTTOrder": 3,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733383543.956563,
+              "BTTTriggerParentUUID": "E07B45BF-0050-4898-8735-066EE37EBB73",
+              "BTTIsPureAction": true,
+              "BTTUUID": "3295426D-26F3-45A6-9250-C5568447ACDD",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTShortcutToSend": "59,48",
+              "BTTOrder": 5
+            }
+          ],
+          "BTTGestureNotes": "Tab on right"
+        },
+        {
+          "BTTLastUpdatedAt": 1758796269.5426641,
+          "BTTTriggerType": 163,
+          "BTTTriggerTypeDescriptionReadOnly": "Double-tap à 3 doigts",
+          "BTTTriggerTypeDescription": "Close tab",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "FABEDF09-068D-4210-93B4-EBF1DFF05543",
+          "BTTOrder": 4,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733383543.9569669,
+              "BTTTriggerParentUUID": "FABEDF09-068D-4210-93B4-EBF1DFF05543",
+              "BTTIsPureAction": true,
+              "BTTUUID": "5EF3B4F9-A321-4B20-9F85-8CEE341AE9E6",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "w",
+              "BTTShortcutToSend": "55,6",
+              "BTTOrder": 6
+            }
+          ],
+          "BTTGestureNotes": "Close tab"
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier": "BT.L",
+      "BTTAppName": "Recently Used",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTTriggers": []
+    },
+    {
+      "BTTAppBundleIdentifier": "com.apple.Safari",
+      "BTTAppName": "Safari",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTAppProcessMatchMode": 2,
+      "BTTAppProcessName": "Safari",
+      "BTTTriggers": [
+        {
+          "BTTLastUpdatedAt": 1734009249.222065,
+          "BTTTriggerType": 179,
+          "BTTTriggerTypeDescriptionReadOnly": "Double-tap à 2 doigts",
+          "BTTTriggerTypeDescription": "Open in new tab",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "2E6339B3-EA65-4F97-A919-B618B1E06EAE",
+          "BTTOrder": 1,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733384232.954648,
+              "BTTTriggerParentUUID": "2E6339B3-EA65-4F97-A919-B618B1E06EAE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "14C3A5B2-E3EC-4E38-9C74-57B09AB9D596",
+              "BTTPredefinedActionType": 186,
+              "BTTPredefinedActionName": "⌘ Touche Cmd enfoncée",
+              "BTTOrder": 6
+            },
+            {
+              "BTTLastUpdatedAt": 1733384232.955374,
+              "BTTTriggerParentUUID": "2E6339B3-EA65-4F97-A919-B618B1E06EAE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "04F24371-AFED-4FC1-A856-47FB1A8B2B78",
+              "BTTPredefinedActionType": 3,
+              "BTTPredefinedActionName": "Clic gauche (At Current Mouse Position)",
+              "BTTOrder": 7
+            },
+            {
+              "BTTLastUpdatedAt": 1733384232.9558511,
+              "BTTTriggerParentUUID": "2E6339B3-EA65-4F97-A919-B618B1E06EAE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "724A7777-9947-4B81-B8EA-4C25D571E194",
+              "BTTPredefinedActionType": 129,
+              "BTTPredefinedActionName": "Suspendre lexécution  or  retarder la prochaine action (bloquant)",
+              "BTTDelayNextActionBy": "0.1",
+              "BTTOrder": 8
+            },
+            {
+              "BTTLastUpdatedAt": 1733384232.9563141,
+              "BTTTriggerParentUUID": "2E6339B3-EA65-4F97-A919-B618B1E06EAE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "9632BC68-F070-4C78-AF0E-396D0C125B46",
+              "BTTPredefinedActionType": 187,
+              "BTTPredefinedActionName": "⌘ Touche Cmd relâchée",
+              "BTTOrder": 9
+            }
+          ],
+          "BTTGestureNotes": "Open in new tab"
+        },
+        {
+          "BTTLastUpdatedAt": 1733747147.994719,
+          "BTTTriggerType": 0,
+          "BTTTriggerClass": "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID": "0FE15FB7-81F4-471F-8887-E77439298DFE",
+          "BTTAdditionalConfiguration": "1966123",
+          "BTTShortcutKeyboardType": 0,
+          "BTTTriggerOnDown": 1,
+          "BTTLayoutIndependentChar": "l",
+          "BTTShortcutKeyCode": 37,
+          "BTTShortcutAdvancedModifierKeys": "1966123",
+          "BTTShortcutModifierKeys": 1966080,
+          "BTTOrder": 3,
+          "BTTAutoAdaptToKeyboardLayout": 0,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733741097.7426569,
+              "BTTTriggerParentUUID": "0FE15FB7-81F4-471F-8887-E77439298DFE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "B66EF530-6F02-40F7-9EC8-ACA047588D27",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "c",
+              "BTTShortcutToSend": "55,8",
+              "BTTOrder": 11
+            },
+            {
+              "BTTLastUpdatedAt": 1733741097.7437348,
+              "BTTTriggerParentUUID": "0FE15FB7-81F4-471F-8887-E77439298DFE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "8AB9C624-E74A-4C6F-9E84-CDAE0372901D",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "t",
+              "BTTShortcutToSend": "55,17",
+              "BTTOrder": 12
+            },
+            {
+              "BTTLastUpdatedAt": 1733741097.7443461,
+              "BTTTriggerParentUUID": "0FE15FB7-81F4-471F-8887-E77439298DFE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "D6663716-CA5F-48E1-8332-E2980A897265",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "v",
+              "BTTShortcutToSend": "55,9",
+              "BTTOrder": 13
+            },
+            {
+              "BTTLastUpdatedAt": 1733741097.7448149,
+              "BTTTriggerParentUUID": "0FE15FB7-81F4-471F-8887-E77439298DFE",
+              "BTTIsPureAction": true,
+              "BTTUUID": "F382E0FD-DB92-408D-B823-6E4DB34A2BD7",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTShortcutToSend": "36",
+              "BTTOrder": 14
+            }
+          ],
+          "BTTGestureNotes": "lookup current selection"
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier": "com.apple.finder",
+      "BTTAppName": "Finder",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTTriggers": []
+    },
+    {
+      "BTTAppBundleIdentifier": "com.google.Chrome",
+      "BTTAppName": "Google Chrome",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTAppProcessMatchMode": 2,
+      "BTTAppProcessName": "Google Chrome",
+      "BTTTriggers": [
+        {
+          "BTTLastUpdatedAt": 1734009236.486578,
+          "BTTTriggerType": 179,
+          "BTTTriggerTypeDescriptionReadOnly": "Double-tap à 2 doigts",
+          "BTTTriggerTypeDescription": "Open in new tab",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "B3CDEE74-728D-49A9-8D75-3C2A7EEE871E",
+          "BTTOrder": 0,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733383590.3887382,
+              "BTTTriggerParentUUID": "B3CDEE74-728D-49A9-8D75-3C2A7EEE871E",
+              "BTTIsPureAction": true,
+              "BTTUUID": "C04BDE4C-61DC-4D32-93DD-6E83840EEFDE",
+              "BTTPredefinedActionType": 186,
+              "BTTPredefinedActionName": "⌘ Touche Cmd enfoncée",
+              "BTTOrder": 6
+            },
+            {
+              "BTTLastUpdatedAt": 1733383590.388803,
+              "BTTTriggerParentUUID": "B3CDEE74-728D-49A9-8D75-3C2A7EEE871E",
+              "BTTIsPureAction": true,
+              "BTTUUID": "B7CDDAB0-E98A-4A0E-A9F7-1D1BEE2A0062",
+              "BTTPredefinedActionType": 3,
+              "BTTPredefinedActionName": "Clic gauche (At Current Mouse Position)",
+              "BTTOrder": 7
+            },
+            {
+              "BTTLastUpdatedAt": 1733383590.388828,
+              "BTTTriggerParentUUID": "B3CDEE74-728D-49A9-8D75-3C2A7EEE871E",
+              "BTTIsPureAction": true,
+              "BTTUUID": "ECF0CFDB-4EE5-4B83-BAE6-8B6DAC6F6E2E",
+              "BTTPredefinedActionType": 129,
+              "BTTPredefinedActionName": "Suspendre lexécution  or  retarder la prochaine action (bloquant)",
+              "BTTDelayNextActionBy": "0.1",
+              "BTTOrder": 8
+            },
+            {
+              "BTTLastUpdatedAt": 1733383590.3887579,
+              "BTTTriggerParentUUID": "B3CDEE74-728D-49A9-8D75-3C2A7EEE871E",
+              "BTTIsPureAction": true,
+              "BTTUUID": "92DCC18E-9112-4125-A274-D576D63F926C",
+              "BTTPredefinedActionType": 187,
+              "BTTPredefinedActionName": "⌘ Touche Cmd relâchée",
+              "BTTOrder": 9
+            }
+          ],
+          "BTTGestureNotes": "Open in new tab"
+        },
+        {
+          "BTTLastUpdatedAt": 1733747110.0527291,
+          "BTTTriggerType": 0,
+          "BTTTriggerClass": "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID": "7CF6247D-D22C-4FFD-A1D9-4F0E228E6BEC",
+          "BTTAdditionalConfiguration": "1966123",
+          "BTTShortcutKeyboardType": 0,
+          "BTTTriggerOnDown": 1,
+          "BTTLayoutIndependentChar": "l",
+          "BTTShortcutKeyCode": 37,
+          "BTTShortcutAdvancedModifierKeys": "1966123",
+          "BTTShortcutModifierKeys": 1966080,
+          "BTTOrder": 3,
+          "BTTAutoAdaptToKeyboardLayout": 0,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1733741028.9539762,
+              "BTTTriggerParentUUID": "7CF6247D-D22C-4FFD-A1D9-4F0E228E6BEC",
+              "BTTIsPureAction": true,
+              "BTTUUID": "0A7F9180-1B17-423D-B99B-55D2A766FB7B",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "c",
+              "BTTShortcutToSend": "55,8",
+              "BTTOrder": 11
+            },
+            {
+              "BTTLastUpdatedAt": 1733741033.4070969,
+              "BTTTriggerParentUUID": "7CF6247D-D22C-4FFD-A1D9-4F0E228E6BEC",
+              "BTTIsPureAction": true,
+              "BTTUUID": "A67C8372-2283-4D01-9FCF-B6D4FF23BE01",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "t",
+              "BTTShortcutToSend": "55,17",
+              "BTTOrder": 12
+            },
+            {
+              "BTTLastUpdatedAt": 1733741037.0527802,
+              "BTTTriggerParentUUID": "7CF6247D-D22C-4FFD-A1D9-4F0E228E6BEC",
+              "BTTIsPureAction": true,
+              "BTTUUID": "D47BF8F7-31A5-4596-B68E-5EEAFC6AB8F3",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "v",
+              "BTTShortcutToSend": "55,9",
+              "BTTOrder": 13
+            },
+            {
+              "BTTLastUpdatedAt": 1733741040.4710741,
+              "BTTTriggerParentUUID": "7CF6247D-D22C-4FFD-A1D9-4F0E228E6BEC",
+              "BTTIsPureAction": true,
+              "BTTUUID": "5C5DCEE1-8BC4-4BDC-8434-B8E3A6780747",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "RETURN",
+              "BTTShortcutToSend": "36",
+              "BTTOrder": 14
+            }
+          ],
+          "BTTGestureNotes": "lookup current selection"
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier": "com.mitchellh.ghostty",
+      "BTTAppName": "Ghostty",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTAppProcessMatchMode": 2,
+      "BTTAppProcessName": "Ghostty",
+      "BTTTriggers": [
+        {},
+        {
+          "BTTLastUpdatedAt": 1735552922.620383,
+          "BTTTriggerType": 114,
+          "BTTTriggerTypeDescriptionReadOnly": "Tapotement à droite (maintien d'1 doigt)",
+          "BTTTriggerTypeDescription": "Next tab",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "77B682AA-028A-4129-AB51-EFB0BE5BECEA",
+          "BTTOrder": 1,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1735552922.621016,
+              "BTTTriggerParentUUID": "77B682AA-028A-4129-AB51-EFB0BE5BECEA",
+              "BTTIsPureAction": true,
+              "BTTUUID": "C721775D-65DD-4AE1-A928-5FA5ACC652FD",
+              "BTTPredefinedActionType": 128,
+              "BTTPredefinedActionName": "Envoyer un raccourci à une application spécifique",
+              "BTTLayoutIndependentActionChar": "app under mouse cursor",
+              "BTTShortcutApp": "app under mouse cursor",
+              "BTTShortcutAppUnderCursor": "app under mouse cursor",
+              "BTTShortcutToSend": "59,11",
+              "BTTOrder": 2
+            },
+            {
+              "BTTLastUpdatedAt": 1735553142.9451609,
+              "BTTTriggerParentUUID": "77B682AA-028A-4129-AB51-EFB0BE5BECEA",
+              "BTTIsPureAction": true,
+              "BTTUUID": "3E15F546-D805-4D9C-A22E-4E0B99282676",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "n",
+              "BTTShortcutToSend": "45",
+              "BTTOrder": 3
+            }
+          ],
+          "BTTGestureNotes": "Next tab"
+        },
+        {
+          "BTTLastUpdatedAt": 1735552922.6231689,
+          "BTTTriggerType": 113,
+          "BTTTriggerTypeDescriptionReadOnly": "Tapotement à gauche (maintien d'1 doigt)",
+          "BTTTriggerTypeDescription": "Previous tab",
+          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
+          "BTTUUID": "F3ED6051-AA1C-4453-A953-8074B76A8B9F",
+          "BTTOrder": 2,
+          "BTTActionsToExecute": [
+            {
+              "BTTLastUpdatedAt": 1735552922.6235399,
+              "BTTTriggerParentUUID": "F3ED6051-AA1C-4453-A953-8074B76A8B9F",
+              "BTTIsPureAction": true,
+              "BTTUUID": "71C73374-2122-42C3-BEC3-AD20156810ED",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "b",
+              "BTTShortcutToSend": "59,11",
+              "BTTOrder": 3
+            },
+            {
+              "BTTLastUpdatedAt": 1735553167.6969519,
+              "BTTTriggerParentUUID": "F3ED6051-AA1C-4453-A953-8074B76A8B9F",
+              "BTTIsPureAction": true,
+              "BTTUUID": "654D56F0-9C6E-4389-A68F-6C2678E2B52E",
+              "BTTPredefinedActionType": 264,
+              "BTTPredefinedActionName": "",
+              "BTTLayoutIndependentActionChar": "p",
+              "BTTShortcutToSend": "35",
+              "BTTOrder": 4
+            }
+          ],
+          "BTTGestureNotes": "Previous tab"
+        }
+      ]
+    }
+  ],
+  "BTTPresetSnapAreas": []
+}
