@@ -135,5 +135,6 @@
   "editorMode": "normal",
   "verbose": false,
   "skipAutoPermissionPrompt": true,
-  "feedbackDrafts": "off"
+  "feedbackDrafts": "off",
+  "theme": "auto"
 }
