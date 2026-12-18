@@ -70,6 +70,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   { import = "plugins" },
 }, {
+  concurrency = 4,
   checker = { enabled = true, notify = false },
 })
 
