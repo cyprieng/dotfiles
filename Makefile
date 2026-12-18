@@ -367,14 +367,16 @@ extra:
 
 update:
 	@echo "Updating Homebrew..."
-	@brew update && brew upgrade && brew cleanup
+	@-brew update
+	@-brew upgrade
+	@-brew cleanup
 
 	@echo "Updating Zinit..."
-	@zsh -ic 'zinit self-update'
-	@zsh -ic 'zinit update'
+	@-zsh -ic 'zinit self-update'
+	@-zsh -ic 'zinit update'
 
 	@echo "Updating mise..."
-	@mise upgrade
+	@-mise upgrade
 
 # ==============================================================================
 # Cleanup
