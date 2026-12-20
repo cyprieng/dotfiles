@@ -52,6 +52,9 @@ for number = 1, 9 do
 end
 
 return {
+    gaps = {
+        size = 6,
+    },
     general = {
         defaultLayoutType = "niri",
         -- Karabiner already turns Caps Lock into Hyper.
