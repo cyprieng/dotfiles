@@ -74,13 +74,13 @@ Run `make help` to see all available commands:
 
 - Reduce animations: Apple menu > System Settings > Accessibility > Motion > Turn on Reduce motion
 - Add qwerty-fr: Apple menu > System Settings > Keyboard > Input Sources > Add qwerty-fr from Others
-- Hide menu bar items: Apple menu > Menu Bar > Hide everything except Aerospace
+- Hide menu bar items: Apple menu > Menu Bar > Hide everything except OmniWM
 
 ### Apps on startup
 
 Make sure the following apps run on startup:
 
-- Aerospace
+- OmniWM
 - CleanShotX
 - Hammerspoon
 - Raycast

@@ -8,7 +8,7 @@ SHELL := /bin/bash
         setup setup-common setup-macos setup-linux tools \
         update clean backup extra
 
-PACKAGES_MACOS := aerospace agents bettertouchtool claude codex colima commitizen cursor git gnupg hammerspoon k9s karabiner lazygit nvim rex sqlfluff zsh mise hunk
+PACKAGES_MACOS := agents bettertouchtool claude codex colima commitizen cursor git gnupg hammerspoon k9s karabiner lazygit nvim omniwm rex sqlfluff zsh mise hunk
 PACKAGES_LINUX := zsh nvim agents git lazygit k9s mise sqlfluff commitizen claude codex cursor i3 polybar picom rofi hunk
 
 help:
@@ -313,7 +313,7 @@ setup-macos: setup-common
 	@defaults write -g InitialKeyRepeat -int 10                                           # Set initial key repeat to fast
 	@defaults write -g KeyRepeat -int 2                                                   # Set key repeat to fast
 	@defaults write -g NSWindowShouldDragOnGesture -bool true                             # Enable drag on gesture
-	@defaults write com.apple.dock expose-group-apps -bool true                           # Fix mission control for aerospace
+	@defaults write com.apple.dock expose-group-apps -bool true
 	@defaults write com.apple.spaces spans-displays -bool false                           # Enable separate spaces for displays
 	@launchctl unload -w /System/Library/LaunchAgents/com.apple.rcd.plist 2>/dev/null || true # Disable Apple Music opening on media key press
 	@defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false # Fix scroll direction

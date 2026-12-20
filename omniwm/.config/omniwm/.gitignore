@@ -1,0 +1,6 @@
+omniwm-config.d.luau
+/shell/default/
+/shell/omniwm.d.luau
+/shell/.luaurc
+.backups/
+.install-*

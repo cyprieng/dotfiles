@@ -191,52 +191,6 @@
           "BTTGestureNotes": "Tab on left"
         },
         {
-          "BTTLastUpdatedAt": 1758796269.542623,
-          "BTTTriggerType": 101,
-          "BTTTriggerTypeDescriptionReadOnly": "Balayage vers la droite à 3 doigts",
-          "BTTTriggerTypeDescription": "Aerospace prev",
-          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
-          "BTTUUID": "6556DF8A-46DD-4FAE-8531-382B6DEDBACC",
-          "BTTOrder": 1,
-          "BTTActionsToExecute": [
-            {
-              "BTTLastUpdatedAt": 1758796182.0335631,
-              "BTTTriggerParentUUID": "6556DF8A-46DD-4FAE-8531-382B6DEDBACC",
-              "BTTIsPureAction": true,
-              "BTTUUID": "827A1DED-A710-463F-8705-B58ABE281E3C",
-              "BTTPredefinedActionType": 206,
-              "BTTPredefinedActionName": "Exécuter un script shell  or  une tâche",
-              "BTTShellTaskActionScript": "/opt/homebrew/bin/aerospace workspace \"$(/opt/homebrew/bin/aerospace list-workspaces --monitor mouse --visible)\" && /opt/homebrew/bin/aerospace workspace prev",
-              "BTTShellTaskActionConfig": "/bin/bash:::-c:::-:::",
-              "BTTOrder": 11
-            }
-          ],
-          "BTTGestureNotes": "Aerospace prev"
-        },
-        {
-          "BTTLastUpdatedAt": 1758796273.186435,
-          "BTTTriggerType": 100,
-          "BTTTriggerTypeDescriptionReadOnly": "Balayage vers la gauche à 3 doigts",
-          "BTTTriggerTypeDescription": "Aerospace next",
-          "BTTTriggerClass": "BTTTriggerTypeTouchpadAll",
-          "BTTUUID": "42EFD9D3-338F-410C-9D2B-4552607CF0BA",
-          "BTTOrder": 2,
-          "BTTActionsToExecute": [
-            {
-              "BTTLastUpdatedAt": 1758796278.1714458,
-              "BTTTriggerParentUUID": "42EFD9D3-338F-410C-9D2B-4552607CF0BA",
-              "BTTIsPureAction": true,
-              "BTTUUID": "8BFC143B-8BEA-4B72-8687-2FAFE4FE1F8D",
-              "BTTPredefinedActionType": 206,
-              "BTTPredefinedActionName": "Exécuter un script shell  or  une tâche",
-              "BTTShellTaskActionScript": "/opt/homebrew/bin/aerospace workspace \"$(/opt/homebrew/bin/aerospace list-workspaces --monitor mouse --visible)\" && /opt/homebrew/bin/aerospace workspace next",
-              "BTTShellTaskActionConfig": "/bin/bash:::-c:::-:::",
-              "BTTOrder": 11
-            }
-          ],
-          "BTTGestureNotes": "Aerospace next"
-        },
-        {
           "BTTLastUpdatedAt": 1758796269.5426459,
           "BTTTriggerType": 114,
           "BTTTriggerTypeDescriptionReadOnly": "Tapotement à droite (maintien d'1 doigt)",
