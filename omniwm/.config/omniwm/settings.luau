@@ -55,6 +55,10 @@ return {
     gaps = {
         size = 6,
     },
+    focus = {
+        crossesMonitorAtEdge = true,
+        moveCrossesMonitorAtEdge = true,
+    },
     general = {
         defaultLayoutType = "niri",
         -- Karabiner already turns Caps Lock into Hyper.
