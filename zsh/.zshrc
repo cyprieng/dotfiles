@@ -123,6 +123,15 @@ alias lla="ls -la"
 alias cz="cz --config ~/.cz.toml"
 alias load.env="set -a && source .env && set +a"
 
+# Open files from Hunk in a Neovim pane next to it. `hunk open` edits a temporary
+# copy and needs an editor that blocks until it is closed.
+hunk() {
+  if [[ -z $REX_BLOCK || $1 == open ]]; then
+    command hunk "$@"
+  else
+    EDITOR="$HOME/.config/hunk/editor/code" command hunk "$@"
+  fi
+}
 alias hd="hunk diff --watch"
 # Branch vs its merge-base with a parent branch (default: origin's master/main), uncommitted changes included
 hD() {

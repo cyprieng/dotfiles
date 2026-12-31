@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# $EDITOR for Hunk: opens the file in the Neovim of the current Rex tab, or in a
+# new pane on the right when there is none.
+# Must be named `code`: Hunk leaves the screen while a terminal editor runs, but
+# stays displayed for VS Code, and passes it the line.
+#
+# Usage: code --goto <file>:<line>
+
+[ -n "$REX_BLOCK" ] && window_id=$(rex whoami --json 2>/dev/null | jq -r '.window_id // empty')
+[ -n "$window_id" ] || exit 1
+
+line=${2##*:}
+file=${2%:*}
+# Hunk is still displayed: `nvim --remote` would switch screens in its terminal
+exec </dev/null >/dev/null 2>&1
+
+# Same path as config/rex/init.lua and the `nvr` zsh function
+sock="/tmp/nvim-rex-${window_id#window:}.sock"
+
+block=$(nvim --server "$sock" --remote-expr '$REX_BLOCK')
+if [ -n "$block" ] && rex block ls -w "$window_id" --json | jq -e --arg b "$block" 'any(.blocks[]; .block_id == $b)'; then
+  nvim --server "$sock" --remote "$file" &&
+    nvim --server "$sock" --remote-expr "cursor($line, 1)" &&
+    rex focus "$block"
+else
+  # Rex keeps the programs of a closed pane running for a while: make that Neovim
+  # release the socket so the new one can listen on it
+  [ -n "$block" ] && nvim --server "$sock" --remote-expr "serverstop('$sock')"
+  rex split -b "$REX_BLOCK" --split=right -c "$PWD" -- nvim "+$line" "$file"
+fi
