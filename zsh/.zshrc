@@ -132,7 +132,8 @@ hunk() {
     EDITOR="$HOME/.config/hunk/editor/code" command hunk "$@"
   fi
 }
-alias hd="hunk diff --watch"
+# Hunk reviews open in the browser; `--web` already watches for changes
+alias hd="hunk diff --web"
 # Branch vs its merge-base with a parent branch (default: origin's master/main), uncommitted changes included
 hD() {
   local base=$1
@@ -144,10 +145,10 @@ hD() {
     [[ -z $base ]] && { echo "hD: no origin/master or origin/main" >&2; return 1; }
   fi
   git fetch --quiet origin "$base" || return 1
-  hunk diff "$(git merge-base "origin/$base" HEAD)" --watch
+  hunk diff "$(git merge-base "origin/$base" HEAD)" --web
 }
 # Review a GitHub PR: current branch's PR, a number, or a URL
-hdpr() { GH_TOKEN=$(gh auth token) hunk gh pr "$@"; }
+hdpr() { GH_TOKEN=$(gh auth token) hunk gh pr "$@" --web; }
 
 # Markdown to rich text (macOS only)
 if [[ "$OSTYPE" == "darwin"* ]]; then

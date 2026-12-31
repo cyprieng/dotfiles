@@ -1,15 +1,14 @@
 ---
 name: diff-pane
 description: >-
-  Open the Hunk diff of the work under review in a new Rex pane next to
-  the current one: the right repo or worktree, compared against the right base
-  branch. Use when the user wants to see or review the diff in Hunk, or mentions
+  Open the Hunk diff of the work under review in the browser: the right repo or
+  worktree, compared against the right base branch. Use when the user wants to see or review the diff in Hunk, or mentions
   "ouvre le diff", "ouvre hunk", "montre-moi le diff", "diff pane".
 ---
 
-Open `hunk` on the changes the user wants to review, in a shell pane split to
-the right of the current one. The pane runs the user's interactive zsh, so the
-`hd` / `hD` functions from their `.zshrc` are available there.
+Open `hunk` on the changes the user wants to review, in their browser. The `hd` /
+`hD` shortcuts come from their `.zshrc`, so run them through an interactive zsh.
+Invoking this skill is the user's consent to open the browser.
 
 ## Steps
 
@@ -37,25 +36,22 @@ the right of the current one. The pane runs the user's interactive zsh, so the
    `hD` fetches the parent and diffs from its merge-base, uncommitted changes
    included, so only what the branch adds shows up.
 
-3. **Open the pane and run the command in it:**
+3. **Run the command as a background task** (it serves the page until stopped,
+   so never in the foreground, and never in a Rex pane):
 
    ```bash
-   block=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right -c "<dir>" --json | jq -r '.block_ids[0]')
-   rex send -s "$REX_BLOCK" -b "$block" "<command>"
-   rex send-key -s "$REX_BLOCK" -b "$block" enter
+   cd "<dir>" && zsh -ic '<command>'
    ```
 
-   If `$REX_BLOCK` is not set, don't open anything; give the user the
-   `cd <dir> && <command>` line to run.
+   Check its output for the `http://127.0.0.1:…` review URL.
 
 4. **Report** in one line: the directory and the command.
 
 ## Constraints
 
-- Always open a new pane when invoked, even if a Hunk session already runs on
+- Always start a new review when invoked, even if a Hunk session already runs on
   that directory.
-
+- Leave the background task running: stopping it closes the review and loses the
+  notes.
 - Never touch the repo: no checkout, pull, commit or stash. `hD` only fetches.
-- Do NOT run any rex command other than the split and the keys sent to
-  the new pane (no closing, killing or resizing panes).
-- If the split fails, report the error verbatim with the line to run manually.
+- If the command fails, report the error verbatim with the line to run manually.
